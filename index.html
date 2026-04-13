@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Phoenix - SGGSIET | Baja SAE India Sponsorship Proposal</title>
+  <meta name="description" content="Join Team Phoenix from SGGSIET Nanded as a sponsor for Baja SAE India 2026. Elite, Platinum, Gold & Silver sponsorship tiers available." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════
+       PRELOADER
+  ════════════════════════════════════════ -->
+  <div id="preloader" class="preloader">
+
+    <!-- Animated grid background -->
+    <div class="pl-grid"></div>
+
+    <!-- Scanline sweep -->
+    <div class="pl-scanline"></div>
+
+    <!-- Corner HUD brackets -->
+    <div class="pl-corner pl-tl"><span class="plc-h"></span><span class="plc-v"></span></div>
+    <div class="pl-corner pl-tr"><span class="plc-h"></span><span class="plc-v"></span></div>
+    <div class="pl-corner pl-bl"><span class="plc-h"></span><span class="plc-v"></span></div>
+    <div class="pl-corner pl-br"><span class="plc-h"></span><span class="plc-v"></span></div>
+
+    <!-- Orbit rings -->
+    <div class="pl-rings">
+      <div class="pl-ring pl-ring-1"></div>
+      <div class="pl-ring pl-ring-2"></div>
+      <div class="pl-ring pl-ring-3"></div>
+    </div>
+
+    <!-- Logo area -->
+    <div class="pl-logo-wrap">
+      <!-- Glow pulse rings behind logo -->
+      <div class="pl-pulse-ring pr1"></div>
+      <div class="pl-pulse-ring pr2"></div>
+
+      <!-- Logo image -->
+      <img src="assets/team_phoenix_logo.png" alt="Team Phoenix" class="pl-logo" id="plLogo" />
+
+      <!-- Spark particles container -->
+      <div class="pl-sparks" id="plSparks"></div>
+    </div>
+
+    <!-- Text block -->
+    <div class="pl-text-block">
+      <div class="pl-title" id="plTitle">
+        <span class="plt-char" style="--i:0">T</span><span class="plt-char" style="--i:1">E</span><span class="plt-char" style="--i:2">A</span><span class="plt-char" style="--i:3">M</span><span class="plt-space">&nbsp;</span><span class="plt-char" style="--i:4">P</span><span class="plt-char" style="--i:5">H</span><span class="plt-char" style="--i:6">O</span><span class="plt-char" style="--i:7">E</span><span class="plt-char" style="--i:8">N</span><span class="plt-char" style="--i:9">I</span><span class="plt-char" style="--i:10">X</span>
+      </div>
+      <div class="pl-subtitle" id="plSubtitle">RISING FROM ASHES</div>
+      <div class="pl-event">BAJA SAE INDIA 2026 &nbsp;·&nbsp; SGGSIET NANDED</div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="pl-progress-wrap">
+      <div class="pl-progress-bar" id="plBar"></div>
+    </div>
+    <div class="pl-progress-pct" id="plPct">0%</div>
+
+    <!-- Final flash overlay -->
+    <div class="pl-flash" id="plFlash"></div>
+
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-trail" id="cursorTrail">
+    <div class="ch-line ch-h left"></div>
+    <div class="ch-line ch-h right"></div>
+    <div class="ch-line ch-v top"></div>
+    <div class="ch-line ch-v bottom"></div>
+  </div>
+
+  <!-- Particles Canvas -->
+  <canvas id="particleCanvas"></canvas>
+
+  <!-- Nav -->
+  <nav id="navbar" class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <img src="assets/team_phoenix_logo.png" alt="Team Phoenix Logo" class="nav-logo-img" />
+        <div class="nav-logo-text-wrap">
+          <span class="logo-text">PHOENIX</span>
+          <span class="logo-sub">BAJA SAE INDIA 2026</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#tiers" class="nav-link">Tiers</a></li>
+        <li><a href="#benefits" class="nav-link">Benefits</a></li>
+        <li><a href="#grid" class="nav-link">Grid</a></li>
+        <li><a href="#contact" class="nav-link cta-nav">Sponsor Us</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero">
+    <div class="hero-bg">
+      <img src="assets/baja_hero_bg.png" alt="Baja Off-road Car" class="hero-img" />
+      <div class="hero-overlay"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <!-- Ambient glow orbs -->
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+
+    <!-- Scanline overlay -->
+    <div class="hero-scanlines"></div>
+
+    <!-- Phoenix ember particles -->
+    <div class="hero-embers" id="heroEmbers"></div>
+
+    <!-- Speed streaks -->
+    <div class="hero-streaks">
+      <div class="streak s1"></div>
+      <div class="streak s2"></div>
+      <div class="streak s3"></div>
+      <div class="streak s4"></div>
+      <div class="streak s5"></div>
+    </div>
+
+    <!-- 3D Canvas for hero -->
+    <canvas id="heroCanvas3D"></canvas>
+
+    <!-- HUD corner decorations -->
+    <div class="hud-corner hud-tl"><span class="hc-h"></span><span class="hc-v"></span></div>
+    <div class="hud-corner hud-tr"><span class="hc-h"></span><span class="hc-v"></span></div>
+    <div class="hud-corner hud-bl"><span class="hc-h"></span><span class="hc-v"></span></div>
+    <div class="hud-corner hud-br"><span class="hc-h"></span><span class="hc-v"></span></div>
+
+    <!-- HUD data labels -->
+    <div class="hud-label hud-label-tl">SYS:ONLINE &nbsp;|&nbsp; BAJA 2026</div>
+    <div class="hud-label hud-label-tr">TEAM PHOENIX &nbsp;|&nbsp; SGGSIET</div>
+    <div class="hud-label hud-label-bl">LAT:18.38°N &nbsp; LONG:77.31°E</div>
+    <div class="hud-label hud-label-br">STATUS: <span class="hud-status-dot"></span> ACTIVE</div>
+
+    <div class="hero-content" id="heroContent">
+      <div class="hero-eyebrow reveal-up">
+        <span class="badge-dot"></span>BAJA SAE INDIA 2026
+      </div>
+      <h1 class="hero-title reveal-up">
+        <span class="line hero-line-1" id="heroLine1">SPONSORSHIP</span>
+        <span class="line glitch-text hero-line-2" data-text="PROPOSAL" id="heroLine2">PROPOSAL</span>
+      </h1>
+      <p class="hero-subtitle reveal-up">
+        Shri Guru Gobind Singhji Institute of Engineering &amp; Technology, Nanded
+      </p>
+      <div class="hero-team reveal-up">
+        <div class="team-badge">
+          <div>
+            <span class="team-name">TEAM PHOENIX</span>
+            <span class="team-tagline">Rising From Ashes</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-cta reveal-up">
+        <a href="#tiers" class="btn btn-primary" id="heroBtn1">
+          <span>Explore Tiers</span>
+          <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#contact" class="btn btn-outline" id="heroBtn2">
+          <span>Become a Sponsor</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>SCROLL DOWN</span>
+    </div>
+
+    <!-- Racing line decoration -->
+    <div class="racing-lines">
+      <div class="r-line r1"></div>
+      <div class="r-line r2"></div>
+      <div class="r-line r3"></div>
+    </div>
+  </section>
+
+  <!-- Stats Bar -->
+  <section class="stats-bar">
+    <div class="stat-item" data-count="1976">
+      <span class="stat-num" id="stat1">0</span>
+      <span class="stat-label">Est. Year (Baja SAE)</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="46">
+      <span class="stat-num" id="stat2">0</span>
+      <span class="stat-label">Acres Campus</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="100">
+      <span class="stat-num" id="stat3">0</span>
+      <span class="stat-label">% Govt. Grant-in-Aid</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item" data-count="4">
+      <span class="stat-num" id="stat4">0</span>
+      <span class="stat-label">Sponsor Tiers</span>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about section">
+    <div class="about-bg-shape"></div>
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-label">WHO WE ARE</span>
+        <h2 class="section-title">About Us</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-card reveal-left" id="about-sggs">
+          <div class="about-card-glow"></div>
+          <div class="about-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <rect x="10" y="20" width="40" height="30" rx="2" fill="none" stroke="#00e5ff" stroke-width="2"/>
+              <polygon points="5,22 30,5 55,22" fill="none" stroke="#00e5ff" stroke-width="2"/>
+              <rect x="22" y="32" width="16" height="18" fill="rgba(0,229,255,0.15)" stroke="#00e5ff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>About SGGS</h3>
+          <p>Shri Guru Gobind Singhji Institute of Engineering and Technology (SGGSIET), established in 1981 in Nanded, is recognized as a prominent institution in technical education, research, and technology transfer.</p>
+          <p>The campus covers <strong>46 acres</strong> and receives <strong>100% grant-in-aid</strong> from the Government of Maharashtra, dedicated to achieving academic excellence through student-centered learning.</p>
+          <div class="card-stripe"></div>
+        </div>
+
+        <div class="about-card reveal-right" id="about-saeindia">
+          <div class="about-card-glow"></div>
+          <div class="about-icon">
+            <svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="22" fill="none" stroke="#00e5ff" stroke-width="2"/>
+              <circle cx="30" cy="30" r="14" fill="none" stroke="#00e5ff" stroke-width="1" stroke-dasharray="4 3"/>
+              <circle cx="30" cy="30" r="6" fill="rgba(0,229,255,0.3)" stroke="#00e5ff" stroke-width="1.5"/>
+              <line x1="30" y1="8" x2="30" y2="52" stroke="#00e5ff" stroke-width="1" opacity="0.5"/>
+              <line x1="8" y1="30" x2="52" y2="30" stroke="#00e5ff" stroke-width="1" opacity="0.5"/>
+            </svg>
+          </div>
+          <h3>About SAE India</h3>
+          <p>SAEINDIA is a leading non-profit engineering society affiliated with SAE International, dedicated to advancing the mobility industry. It connects engineers, students, and professionals worldwide to foster innovation and knowledge sharing.</p>
+          <p>The flagship event, <strong>BAJA SAE Series</strong> (started in 1976), challenges undergraduate teams to design, build, and test a single-seat off-road vehicle, pushing the limits of engineering, teamwork, and performance.</p>
+          <div class="card-stripe"></div>
+        </div>
+      </div>
+
+      <!-- 3D Car Showcase -->
+      <div class="car-showcase reveal-up">
+        <div class="car-showcase-inner">
+          <img src="assets/model.jpg" alt="Team Phoenix Baja Car" class="car-3d-img" id="car3dImg" />
+          <div class="car-holo-overlay"></div>
+          <div class="car-scan-line"></div>
+          <div class="car-corner tl"></div>
+          <div class="car-corner tr"></div>
+          <div class="car-corner bl"></div>
+          <div class="car-corner br"></div>
+          <div class="car-label">TEAM PHOENIX — BAJA SAE BUILD 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsorship Tiers Section -->
+  <section id="tiers" class="tiers section">
+    <div class="tiers-bg">
+      <div class="tiers-grid-overlay"></div>
+    </div>
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-label">INVEST IN EXCELLENCE</span>
+        <h2 class="section-title">Sponsorship Tiers</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="tiers-container">
+
+        <!-- Elite -->
+        <div class="tier-card elite reveal-up" id="tier-elite">
+          <div class="tier-particles"></div>
+          <div class="tier-glow elite-glow"></div>
+          <div class="tier-badge">MOST EXCLUSIVE</div>
+          <div class="tier-icon">
+            <div class="tier-gem elite-gem">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="40,5 70,25 70,55 40,75 10,55 10,25" fill="rgba(255,215,0,0.1)" stroke="gold" stroke-width="2"/>
+                <polygon points="40,15 60,28 60,52 40,65 20,52 20,28" fill="rgba(255,215,0,0.2)" stroke="gold" stroke-width="1.5"/>
+                <line x1="40" y1="5" x2="40" y2="75" stroke="gold" stroke-width="0.5" opacity="0.5"/>
+                <line x1="10" y1="25" x2="70" y2="55" stroke="gold" stroke-width="0.5" opacity="0.5"/>
+                <line x1="70" y1="25" x2="10" y2="55" stroke="gold" stroke-width="0.5" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="tier-name elite-name">ELITE</h3>
+          <div class="tier-amount elite-amount">
+            <span class="currency">₹</span>
+            <span class="amount">2,50,000</span>
+            <span class="plus">+</span>
+          </div>
+          <p class="tier-desc">Maximum brand dominance. Be the face of Team Phoenix.</p>
+          <ul class="tier-perks">
+            <li><span class="perk-icon">✦</span> Max Logo Size (350–500mm)</li>
+            <li><span class="perk-icon">✦</span> Vehicle Logo – Side &amp; Rear</li>
+            <li><span class="perk-icon">✦</span> Top Position – All Posters</li>
+            <li><span class="perk-icon">✦</span> Dedicated Campaign Posts</li>
+            <li><span class="perk-icon">✦</span> Collab Video Feature</li>
+            <li><span class="perk-icon">✦</span> Main Vehicle Launch Credit</li>
+            <li><span class="perk-icon">✦</span> Certificate of Appreciation</li>
+          </ul>
+          <a href="#contact" class="tier-btn elite-btn">Become Elite Sponsor</a>
+          <div class="tier-shine"></div>
+        </div>
+
+        <!-- Platinum -->
+        <div class="tier-card platinum reveal-up" id="tier-platinum" style="--delay: 0.1s">
+          <div class="tier-glow platinum-glow"></div>
+          <div class="tier-icon">
+            <div class="tier-gem platinum-gem">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="40,8 67,27 58,60 22,60 13,27" fill="rgba(229,228,226,0.1)" stroke="#e5e4e2" stroke-width="2"/>
+                <circle cx="40" cy="36" r="14" fill="rgba(229,228,226,0.15)" stroke="#e5e4e2" stroke-width="1.5"/>
+                <line x1="40" y1="8" x2="40" y2="60" stroke="#e5e4e2" stroke-width="0.5" opacity="0.5"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="tier-name platinum-name">PLATINUM</h3>
+          <div class="tier-amount platinum-amount">
+            <span class="currency">₹</span>
+            <span class="amount">1,00,000</span>
+            <span class="plus">+</span>
+          </div>
+          <p class="tier-desc">High visibility with priority placement across all media.</p>
+          <ul class="tier-perks">
+            <li><span class="perk-icon">✦</span> High Logo Size (250–350mm)</li>
+            <li><span class="perk-icon">✦</span> Rear (Prime) T-Shirt Placement</li>
+            <li><span class="perk-icon">✦</span> Prominent – All Posters</li>
+            <li><span class="perk-icon">✦</span> 2–3 Dedicated Social Posts</li>
+            <li><span class="perk-icon">✦</span> Featured Video</li>
+            <li><span class="perk-icon">✦</span> Secondary Launch Credit</li>
+          </ul>
+          <a href="#contact" class="tier-btn platinum-btn">Become Platinum Sponsor</a>
+          <div class="tier-shine"></div>
+        </div>
+
+        <!-- Gold -->
+        <div class="tier-card gold reveal-up" id="tier-gold" style="--delay: 0.2s">
+          <div class="tier-glow gold-glow"></div>
+          <div class="tier-icon">
+            <div class="tier-gem gold-gem">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="40,10 65,30 55,62 25,62 15,30" fill="rgba(255,165,0,0.1)" stroke="#ffa500" stroke-width="2"/>
+                <polygon points="40,20 56,32 49,55 31,55 24,32" fill="rgba(255,165,0,0.2)" stroke="#ffa500" stroke-width="1"/>
+                <circle cx="40" cy="38" r="8" fill="rgba(255,165,0,0.3)"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="tier-name gold-name">GOLD</h3>
+          <div class="tier-amount gold-amount">
+            <span class="currency">₹</span>
+            <span class="amount">50,000</span>
+            <span class="plus">+</span>
+          </div>
+          <p class="tier-desc">Strong brand association with dedicated exposure.</p>
+          <ul class="tier-perks">
+            <li><span class="perk-icon">✦</span> Medium Logo Size (150–250mm)</li>
+            <li><span class="perk-icon">✦</span> Mid T-Shirt Placement</li>
+            <li><span class="perk-icon">✦</span> Visible on Posters</li>
+            <li><span class="perk-icon">✦</span> 1–2 Dedicated Social Posts</li>
+            <li><span class="perk-icon">✦</span> Included Video Feature</li>
+            <li><span class="perk-icon">✦</span> Mention at Launch</li>
+          </ul>
+          <a href="#contact" class="tier-btn gold-btn">Become Gold Sponsor</a>
+          <div class="tier-shine"></div>
+        </div>
+
+        <!-- Silver -->
+        <div class="tier-card silver reveal-up" id="tier-silver" style="--delay: 0.3s">
+          <div class="tier-glow silver-glow"></div>
+          <div class="tier-icon">
+            <div class="tier-gem silver-gem">
+              <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+                <rect x="18" y="18" width="44" height="44" rx="4" fill="rgba(192,192,192,0.1)" stroke="#c0c0c0" stroke-width="2" transform="rotate(15 40 40)"/>
+                <rect x="24" y="24" width="32" height="32" rx="3" fill="rgba(192,192,192,0.15)" stroke="#c0c0c0" stroke-width="1" transform="rotate(15 40 40)"/>
+              </svg>
+            </div>
+          </div>
+          <h3 class="tier-name silver-name">SILVER</h3>
+          <div class="tier-amount silver-amount">
+            <span class="currency">₹</span>
+            <span class="amount">30,000</span>
+            <span class="plus">+</span>
+          </div>
+          <p class="tier-desc">Entry-level sponsorship with meaningful brand presence.</p>
+          <ul class="tier-perks">
+            <li><span class="perk-icon">✦</span> Small Logo Size (80–150mm)</li>
+            <li><span class="perk-icon">✦</span> Lower T-Shirt Placement</li>
+            <li><span class="perk-icon">✦</span> Visible on Posters</li>
+            <li><span class="perk-icon">✦</span> Social Media Mentions</li>
+            <li><span class="perk-icon">✦</span> Launch Mention</li>
+          </ul>
+          <a href="#contact" class="tier-btn silver-btn">Become Silver Sponsor</a>
+          <div class="tier-shine"></div>
+        </div>
+
+      </div>
+
+      <!-- Sponsorship Domains -->
+      <div class="domains-section reveal-up">
+        <h3 class="domains-title">Domains You Can Sponsor Us</h3>
+        <div class="domains-grid">
+          <div class="domain-item">
+            <div class="domain-icon">⚙️</div>
+            <span>Automobile Components</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-icon">👕</div>
+            <span>Apparel / Clothing</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-icon">🏎️</div>
+            <span>Tyres / Rims</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-icon">🖨️</div>
+            <span>Banners / Printing Items</span>
+          </div>
+          <div class="domain-item">
+            <div class="domain-icon">🎨</div>
+            <span>Paints / Stickers</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits Section -->
+  <section id="benefits" class="benefits section">
+    <div class="benefits-parallax-bg" id="benefitsBg"></div>
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-label">WHY SPONSOR US</span>
+        <h2 class="section-title">Benefits to Sponsor</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="benefits-grid">
+
+        <div class="benefit-card reveal-left" id="bc-csr">
+          <div class="benefit-number">01</div>
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="25" cy="25" r="20" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+              <path d="M15 25 Q20 15 25 25 Q30 35 35 25" fill="none" stroke="#00e5ff" stroke-width="2"/>
+              <circle cx="25" cy="25" r="4" fill="#00e5ff" opacity="0.6"/>
+            </svg>
+          </div>
+          <h3>Corporate Social Responsibility</h3>
+          <ul>
+            <li>Develop &amp; nurture budding engineering talent</li>
+            <li>Access the best in engineering &amp; human resources</li>
+            <li>Integrate academia with industry</li>
+            <li>Futuristic investment in innovation</li>
+          </ul>
+        </div>
+
+        <div class="benefit-card reveal-up" id="bc-media">
+          <div class="benefit-number">02</div>
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="12" width="34" height="22" rx="2" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+              <line x1="25" y1="34" x2="25" y2="42" stroke="#00e5ff" stroke-width="1.5"/>
+              <line x1="17" y1="42" x2="33" y2="42" stroke="#00e5ff" stroke-width="1.5"/>
+              <circle cx="25" cy="23" r="5" fill="rgba(0,229,255,0.3)" stroke="#00e5ff" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>Media Exposure</h3>
+          <ul>
+            <li>International platform &amp; exposure</li>
+            <li>Print coverage in TOI, HT, HINDU, India Today</li>
+            <li>Presence at Auto-Expo &amp; CEAT EXPO</li>
+            <li>Car display (with logo) at corporate events</li>
+          </ul>
+        </div>
+
+        <div class="benefit-card reveal-right" id="bc-youth">
+          <div class="benefit-number">03</div>
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="20" cy="18" r="7" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+              <circle cx="32" cy="18" r="7" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+              <path d="M8 42 Q10 30 20 28 Q26 30 32 28 Q42 30 44 42" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <h3>Identification With Youth</h3>
+          <ul>
+            <li>Acknowledgment via banners &amp; backdrops at fests</li>
+            <li>Presence at inter-college cultural &amp; technical events</li>
+            <li>Baja incorporated in academic curriculum</li>
+            <li>Workshops at college premises</li>
+          </ul>
+        </div>
+
+        <div class="benefit-card reveal-left" id="bc-students">
+          <div class="benefit-number">04</div>
+          <div class="benefit-icon-wrap">
+            <svg viewBox="0 0 50 50" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="25,5 45,20 45,38 25,45 5,38 5,20" fill="none" stroke="#00e5ff" stroke-width="1.5"/>
+              <star points="25,15 28,23 37,23 30,28 33,37 25,32 17,37 20,28 13,23 22,23" fill="rgba(0,229,255,0.3)" stroke="#00e5ff" stroke-width="1"/>
+            </svg>
+          </div>
+          <h3>Benefits to Students</h3>
+          <ul>
+            <li>Exposure to a global competitive environment</li>
+            <li>Focused, goal-oriented learning with applied skills</li>
+            <li>Teamwork, leadership &amp; technical competence</li>
+            <li>Industry leaders mentoring prospective experts</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Sponsorship Grid Table -->
+  <section id="grid" class="grid-section section">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-label">COMPLETE BREAKDOWN</span>
+        <h2 class="section-title">Sponsorship Grid</h2>
+        <div class="title-underline"></div>
+      </div>
+
+      <div class="table-wrapper reveal-up">
+        <div class="table-scroll">
+          <table class="sponsor-table">
+            <thead>
+              <tr>
+                <th class="th-feature">Deliverables / Add-ons</th>
+                <th class="th-title">Title</th>
+                <th class="th-platinum">Platinum</th>
+                <th class="th-gold">Gold</th>
+                <th class="th-silver">Silver</th>
+                <th class="th-bronze">Bronze</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vehicle Logo (Side/Rear)</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+              </tr>
+              <tr>
+                <td>Logo Size Priority (Dominance)</td>
+                <td>Max (350–500mm)</td>
+                <td>High (250–350mm)</td>
+                <td>Medium (150–250mm)</td>
+                <td>Small (80–150mm)</td>
+                <td>Minimal (40–60mm)</td>
+              </tr>
+              <tr>
+                <td>T-Shirt / Hoodie Logo Placement</td>
+                <td>Left side (Top)</td>
+                <td>Rear Prime (Upper)</td>
+                <td>Mid</td>
+                <td>Lower</td>
+                <td>Bottom</td>
+              </tr>
+              <tr>
+                <td>Sleeve Branding</td>
+                <td>Both</td>
+                <td>Optional</td>
+                <td>One</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Posters / Standees / Flex</td>
+                <td>Top</td>
+                <td>Prominent</td>
+                <td>Visible</td>
+                <td>Visible</td>
+                <td>Small</td>
+              </tr>
+              <tr>
+                <td>Website / Digital Presence</td>
+                <td>Top</td>
+                <td>High</td>
+                <td>Listed</td>
+                <td>Listed</td>
+                <td>Listed</td>
+              </tr>
+              <tr>
+                <td>Social Media Posts (Dedicated)</td>
+                <td>Campaign</td>
+                <td>2–3 Posts</td>
+                <td>1–2</td>
+                <td>Mention</td>
+                <td>Group</td>
+              </tr>
+              <tr>
+                <td>Reels / Video Feature</td>
+                <td>Collab</td>
+                <td>Featured</td>
+                <td>Included</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Team Photos with Logo</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+                <td class="check">✔</td>
+              </tr>
+              <tr>
+                <td>Verbal Mentions (Events/Presentations)</td>
+                <td>Frequent</td>
+                <td>Selective</td>
+                <td>Limited</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Vehicle Launch / Reveal Credit</td>
+                <td>Main</td>
+                <td>Secondary</td>
+                <td>Mention</td>
+                <td>Mention</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Campus Event Exposure</td>
+                <td>—</td>
+                <td>Limited</td>
+                <td>Limited</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Technical Collaboration Opportunity</td>
+                <td>—</td>
+                <td>Optional</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Custom Branding Requests</td>
+                <td>—</td>
+                <td>Limited</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+              <tr>
+                <td>Certificate of Appreciation</td>
+                <td>Premium</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+                <td>—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact section">
+    <div class="contact-bg">
+      <div class="contact-glow-orb orb1"></div>
+      <div class="contact-glow-orb orb2"></div>
+    </div>
+    <canvas id="contactCanvas"></canvas>
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-label">GET IN TOUCH</span>
+        <h2 class="section-title">Sponsor Team Phoenix</h2>
+        <div class="title-underline"></div>
+        <p class="contact-subtitle">Ready to ride with us? Fill in your details and we'll reach out with a personalized sponsorship package.</p>
+      </div>
+
+      <div class="contact-wrapper">
+        <form class="contact-form reveal-left" id="contactForm">
+          <div class="form-group">
+            <label for="companyName">Company / Brand Name</label>
+            <input type="text" id="companyName" placeholder="e.g. Acme Industries" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactPerson">Contact Person</label>
+              <input type="text" id="contactPerson" placeholder="Full Name" required />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="contact@company.com" required />
+          </div>
+          <div class="form-group">
+            <label for="tierSelect">Preferred Sponsorship Tier</label>
+            <select id="tierSelect">
+              <option value="">Select a tier...</option>
+              <option value="elite">Elite — ₹2,50,000+</option>
+              <option value="platinum">Platinum — ₹1,00,000+</option>
+              <option value="gold">Gold — ₹50,000+</option>
+              <option value="silver">Silver — ₹30,000+</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="domain">Sponsorship Domain</label>
+            <select id="domain">
+              <option value="">Select a domain...</option>
+              <option>Automobile Components</option>
+              <option>Apparel / Clothing</option>
+              <option>Tyres / Rims</option>
+              <option>Banners / Printing Items</option>
+              <option>Paints / Stickers</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message (Optional)</label>
+            <textarea id="message" placeholder="Tell us about your company or any specific requirements..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span class="btn-text">Submit Interest</span>
+            <span class="btn-icon">→</span>
+            <div class="btn-ripple"></div>
+          </button>
+          <div class="form-success" id="formSuccess">
+            <div class="success-icon">✔</div>
+            <p>Thank you! We'll contact you within 24 hours.</p>
+          </div>
+        </form>
+
+        <div class="contact-info reveal-right">
+          <div class="info-card">
+            <h3>Team Phoenix</h3>
+            <p>SGGSIET, Nanded — Baja SAE India 2026</p>
+            <div class="info-divider"></div>
+            <div class="info-item">
+              <span class="info-icon">📍</span>
+              <span>SGGSIET Campus, Nanded,<br/>Maharashtra, India</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">📧</span>
+              <span>teamphoenix@sggsiet.ac.in</span>
+            </div>
+            <div class="info-item">
+              <span class="info-icon">🏁</span>
+              <span>Baja SAE India 2026 Participant</span>
+            </div>
+          </div>
+
+          <div class="info-card phoenix-card">
+            <div class="phoenix-tagline-wrap">
+              <div class="phoenix-fire">🔥</div>
+              <div>
+                <h4>Rising From Ashes</h4>
+                <p>We don't just build cars. We build futures.</p>
+              </div>
+            </div>
+            <div class="info-divider"></div>
+            <p class="phoenix-quote">"Your brand deserves to be where passion meets engineering. Join our journey to the finish line."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-glow"></div>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="assets/team_phoenix_logo.png" alt="Team Phoenix Logo" class="nav-logo-img" /> 
+          <span>TEAM PHOENIX</span>
+        </div>
+        <p class="footer-tagline">SGGSIET Nanded · Baja SAE India 2026 · Rising From Ashes</p>
+        <p class="footer-copy">© 2026 Team Phoenix, SGGSIET. Sponsorship Proposal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
